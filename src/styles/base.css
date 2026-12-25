@@ -47,10 +47,12 @@ main { max-width: var(--wrap); margin: 0 auto; padding: var(--s-6) var(--gutter)
 .btn.primary { background: var(--c-coral); border-color: var(--c-coral); color: var(--c-ink); }
 .btn.primary:hover { background: var(--c-coral-lit); border-color: var(--c-coral-lit); color: var(--c-ink); }
 .chip { display: inline-flex; align-items: center; font-family: var(--f-mono); font-size: 11px; font-weight: 500; padding: 0.25rem 0.55rem; border-radius: var(--r-s); background: var(--chip-bg); color: var(--chip-fg); white-space: nowrap; }
-.chip.ok { background: var(--ok); color: var(--c-ink); }
-.chip.bad { background: var(--bad); color: var(--c-ink); }
+.chip.ok { background: var(--ok); color: var(--c-cream-2); }
+.chip.bad { background: var(--bad); color: var(--c-cream-2); }
 .chip.warn { background: var(--warn); color: var(--c-cream-2); }
 .chip.accent { background: var(--c-coral); color: var(--c-ink); }
+/* En oscuro los fondos semánticos son claros: el texto va en tinta. */
+@media (prefers-color-scheme: dark) { .chip.ok, .chip.bad, .chip.warn { color: var(--c-ink); } }
 .toggle { font-family: var(--f-mono); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.45rem 0.8rem; border-radius: var(--r-pill); border: 1.5px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
 .toggle[aria-pressed="true"], .toggle[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 select, input, textarea { font: inherit; color: var(--fg); background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-s); padding: 0.5rem 0.65rem; max-width: 100%; }

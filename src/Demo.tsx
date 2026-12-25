@@ -78,7 +78,7 @@ export function Demo({ lang }: { lang: Lang }) {
           <Frame tl="ERR 02">
             <h2>{t.errors}</h2>
             {data.errors.length === 0 ? <p>{t.none}</p> : (
-              <div className="tablewrap"><table>
+              <div className="tablewrap" tabIndex={0} role="region" aria-label={t.errors}><table>
                 <thead><tr><th>File</th><th>Row</th><th>Folio</th><th>Kind</th><th>Detail</th></tr></thead>
                 <tbody>{data.errors.map((e, i) => (
                   <tr key={i}><td>{e.sourceFile}</td><td>{e.sourceRow}</td><td>{e.folio || '-'}</td><td><span className="chip bad">{e.kind}</span></td><td>{e.detail}</td></tr>
@@ -98,7 +98,7 @@ export function Demo({ lang }: { lang: Lang }) {
 
           <Frame tl="REC 04">
             <h2>{t.rec}</h2>
-            <div className="tablewrap"><table>
+            <div className="tablewrap" tabIndex={0} role="region" aria-label={t.rec}><table>
               <thead><tr><th>File</th><th>{t.source} {t.rows}</th><th>{t.dest} {t.rows}</th><th>{t.rejected}</th><th>{t.source} {t.total}</th><th>{t.dest} {t.total}</th><th>{t.diff}</th><th>{t.missing}</th></tr></thead>
               <tbody>{data.recs.map(([f, r]) => (
                 <tr key={f}><td>{f}</td><td>{r.sourceCount}</td><td>{r.destCount}</td><td>{r.rejectedCount}</td><td>{money(r.sourceTotal)}</td><td>{money(r.destTotal)}</td><td>{money(r.totalDiff)}</td><td>{r.missingFolios.join(', ') || '-'}</td></tr>
@@ -122,7 +122,7 @@ export function Demo({ lang }: { lang: Lang }) {
             <div className="card"><div className="num">{SUPPLIERS.length}</div><div className="label">{t.before}</div></div>
             <div className="card"><div className="num" data-testid="survivors">{dd.survivors.length}</div><div className="label">{t.after}</div></div>
           </div>
-          <div className="tablewrap"><table>
+          <div className="tablewrap" tabIndex={0} role="region" aria-label={t.mergesH}><table>
             <thead><tr><th>{t.stage}</th><th>{t.survivor}</th><th>{t.merged}</th><th>{t.reason}</th></tr></thead>
             <tbody>{dd.merges.map((m) => (
               <tr key={m.mergedId}><td><span className="chip accent">{m.stage}</span></td><td>{m.survivorId}</td><td>{m.mergedId}</td><td>{m.reason}</td></tr>
